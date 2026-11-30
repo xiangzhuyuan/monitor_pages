@@ -2478,3 +2478,34 @@ Unified diff (context lines = 5):
 
  大会事務局
 
+
+--- 2026-11-30 13:02:51.834072 ---
+Change detected at www.r-wellness.com_nara_
+Unified diff (context lines = 5):
+--- old_www.r-wellness.com_nara_
++++ new_www.r-wellness.com_nara_
+@@ -22,12 +22,10 @@
+ その他
+
+ ボランティア
+
+ よくある質問
+
+ 前回大会
+
+ CONTACT
+
+-ー INFORMATION ー
+
+-エントリー受付開始に向けたお願い
+
+ NARA ULTRAMARATHON
+
+ ENTRY STARTS IN
+
+ DAYS
+
+ 000
+
+ :
+
