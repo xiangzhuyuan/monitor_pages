@@ -1763,3 +1763,32 @@ Unified diff (context lines = 5):
 
  2026.11.25
 
+
+--- 2026-12-09 10:34:28.070690 ---
+Change detected at www.r-wellness.com_takayama_
+Unified diff (context lines = 5):
+--- old_www.r-wellness.com_takayama_
++++ new_www.r-wellness.com_takayama_
+@@ -6,10 +6,11 @@
+ ABOUT
+
+ 大会について
+
+ どんな大会？
+
+ 初心者ガイド
+
+ 大会要項
+
++スポンサー
+
+ RACE
+
+ レースについて
+
+ コース情報
+
+ スケジュール
+
+ 事前準備
+
