@@ -2,11 +2,29 @@ import requests
 from bs4 import BeautifulSoup
 import re
 import json
+import os
 from pathlib import Path
 
 URL = "https://www.narita-airport.jp/ja/access/parking/"
-BARK_KEY = "Rfaj33ucMe8nZksDJKPEib"
 STATE_FILE = Path("state.json")
+BARK_KEY = os.getenv("BARK_KEY")
+
+
+def send_bark_notification(title, body):
+    if not BARK_KEY:
+        raise RuntimeError("BARK_KEY environment variable is not set")
+
+    response = requests.post(
+        "https://api.day.app/push",
+        json={
+            "device_key": BARK_KEY,
+            "title": title,
+            "body": body,
+            "group": "monitor_pages",
+        },
+        timeout=5,
+    )
+    response.raise_for_status()
 
 
 def load_last_state():
@@ -39,8 +57,12 @@ def get_p5_status():
 
 
 def notify():
-    url = f"https://api.day.app/{BARK_KEY}/成田停车/P5空车了"
-    requests.get(url, timeout=5)
+    repository = os.getenv("GITHUB_REPOSITORY", "xiangzhuyuan/monitor_pages")
+    workflow = os.getenv("GITHUB_WORKFLOW", "parking-check")
+    send_bark_notification(
+        "成田停车",
+        f"Source: {repository} / {workflow}\nP5空车了",
+    )
 
 
 def main():

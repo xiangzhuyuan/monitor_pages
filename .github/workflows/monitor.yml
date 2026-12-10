@@ -26,6 +26,8 @@ jobs:
         pip install requests beautifulsoup4
 
     - name: Run monitor script
+      env:
+        BARK_KEY: ${{ secrets.BARK_KEY }}
       run: python m.py
 
     - name: Commit changes

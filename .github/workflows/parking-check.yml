@@ -25,6 +25,8 @@ jobs:
           pip install requests beautifulsoup4
 
       - name: Run parking check
+        env:
+          BARK_KEY: ${{ secrets.BARK_KEY }}
         run: python check_parking.py
 
       - name: Commit changes

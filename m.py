@@ -12,8 +12,7 @@ urls = ['https://www.r-wellness.com/fuji5/',
        'https://www.r-wellness.com/takayama/', 
        'https://www.r-wellness.com/tango/', 
        'https://www.r-wellness.com/nara/']
-
-notification_url = 'https://api.day.app/Rfaj33ucMe8nZksDJKPEib/fuji'
+BARK_KEY = os.getenv("BARK_KEY")
 
 def write_to_file_with_timestamp(file_path, content, mode='a', encoding='utf-8'):
     timestamp = datetime.now().strftime("[%Y-%m-%d %H:%M:%S]")
@@ -80,10 +79,24 @@ def log_change(log_file, name, old_content, new_content):
             for line in diff_lines:
                 log.write(line + '\n')
 
-def send_notification(url, site_name):
+def send_notification(site_name, source_url):
     try:
-        # notification URL expects /site_name appended
-        r = requests.get(f"{url}/{site_name}")
+        if not BARK_KEY:
+            raise RuntimeError("BARK_KEY environment variable is not set")
+
+        repository = os.getenv("GITHUB_REPOSITORY", "xiangzhuyuan/monitor_pages")
+        workflow = os.getenv("GITHUB_WORKFLOW", "monitor")
+        r = requests.post(
+            "https://api.day.app/push",
+            json={
+                "device_key": BARK_KEY,
+                "title": "监控页面有变化",
+                "body": f"Source: {repository} / {workflow}\nPage: {source_url}\nChanged: {site_name}",
+                "group": "monitor_pages",
+            },
+            timeout=5,
+        )
+        r.raise_for_status()
         if r.status_code == 200:
             print(f"Notification sent for {site_name}.")
         else:
@@ -113,7 +126,7 @@ def main(u):
     if new_compare != old_compare:
         log_change(change_log_file, safe_name, old_compare, new_compare)
         save_content(old_content_file, new_compare)
-        send_notification(notification_url, safe_name)
+        send_notification(safe_name, u)
     else:
         print(f"No change detected")
 if __name__ == '__main__':
